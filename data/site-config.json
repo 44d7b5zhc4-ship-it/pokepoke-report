@@ -1,0 +1,34 @@
+{
+  "adsense_publisher_id": "",
+  "adsense_slot_id": "",
+  "affiliate_links": [
+    {
+      "label": "ネットで買えば断然お得！お買い物なら楽天市場",
+      "url": "https://rpx.a8.net/svt/ejp?a8mat=3NIYRV+22F862+2HOM+6GRMR&rakuten=y&a8ejpredirect=http%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2F0ea62065.34400275.0ea62066.204f04c0%2Fa22091441423_3NIYRV_22F862_2HOM_6GRMR%3Fpc%3Dhttp%253A%252F%252Fwww.rakuten.co.jp%252F%26m%3Dhttp%253A%252F%252Fm.rakuten.co.jp%252F"
+    },
+    {
+      "label": "楽天市場",
+      "url": "https://rpx.a8.net/svt/ejp?a8mat=3NIYRV+22F862+2HOM+6DRLV&rakuten=y&a8ejpredirect=http%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2F0ea62065.34400275.0ea62066.204f04c0%2Fa22091441423_3NIYRV_22F862_2HOM_6DRLV%3Fpc%3Dhttp%253A%252F%252Fwww.rakuten.co.jp%252F%26m%3Dhttp%253A%252F%252Fm.rakuten.co.jp%252F",
+      "placement": "top",
+      "icon": "cart"
+    },
+    {
+      "label": "【ポケカ専用】ポケモンカードの通販ならカーナベル",
+      "url": "https://px.a8.net/svt/ejp?a8mat=4BJ29U+9D8YI2+44WU+CYZ9H",
+      "pixel_url": "https://www14.a8.net/0.gif?a8mat=4BJ29U+9D8YI2+44WU+CYZ9H"
+    },
+    {
+      "label": "宅配買取で高額買取が目指せる！トレーディングカード買取専門店【古本市場】",
+      "url": "https://px.a8.net/svt/ejp?a8mat=4BJ29U+9FD4D6+5S0Q+BWVTE",
+      "pixel_url": "https://www13.a8.net/0.gif?a8mat=4BJ29U+9FD4D6+5S0Q+BWVTE"
+    },
+    {
+      "label": "より良い音で、より良い暮らしを。オーディオブランド【EarFun】",
+      "url": "https://px.a8.net/svt/ejp?a8mat=4BJ29U+9FD4D6+5REO+5YJRM",
+      "pixel_url": "https://www16.a8.net/0.gif?a8mat=4BJ29U+9FD4D6+5REO+5YJRM"
+    }
+  ],
+  "amazon_associate_id": "",
+  "base_url": "https://44d7b5zhc4-ship-it.github.io/pokepoke-report",
+  "goatcounter_code": ""
+}

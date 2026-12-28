@@ -1,0 +1,43 @@
+# ポケポケ環境メモ
+
+ポケポケ（Pokémon TCG Pocket）の大会環境を毎週まとめる個人サイト。プロフィール欄は無し。
+
+## 構成
+
+- `data/report.json` … 全週データ（出典は各週ページに明記）
+- `data/site-config.json` … 公開URL（`base_url`）と広告・アフィリエイト設定
+- `tools/build.py` … 静的サイト全体の生成スクリプト
+- 生成物: `index.html`（最新週）、`weeks/<週末日>/index.html`（過去週）、
+  `privacy/index.html`、`summary.txt`、`llms.txt`、`robots.txt`、`sitemap.xml`、
+  `data/latest.csv`、`data/<週末日>.csv` / `.json`、`.nojekyll`
+
+## 週次更新の手順
+
+1. 直近1週間の大会データを集める。
+   - 週間デッキシェア: Card Nexus の週次レポート（Limitless大会データ集計）
+     例: https://cardnexus.app/reports/2026-w52 の「TCG Pocket」欄。
+     集計期間・大会数・リスト数・スナップショット日を控える。
+   - 勝率の参考: TCG Note の Tier 表（Limitless大会データ集計、直近30日）
+     https://tcgnote.net/en/tcg/tier 。更新日・大会数・人数・対戦数を控える。
+   - 数字は出典に載っているものだけ使う。載っていない順位や勝率は作らない。
+     週間シェアは上位5件しか公開されていない週もあるので、その場合は5件でよい。
+2. `data/report.json` の `reports` 先頭に新しい週のオブジェクトを追加する。
+   形式は既存の週と同じ（weekStart, weekEnd, tallyDate, tournaments, lists,
+   sourceName, sourceUrl, snapshotDate, entries, highlights, winrateRef）。
+   デッキ名は日本語名（name）と英語名（nameEn）の両方を入れる。
+   語順違いの分類（ジバコイル・ミライドンex／ミライドンex・ジバコイル等）は
+   出典の分類のまま別々に扱う。
+3. `python3 tools/build.py` を実行する。トップ・過去週・summary.txt・
+   llms.txt・robots.txt・sitemap.xml・CSV/JSON がまとめて再生成される。
+4. 生成された `index.html` を開いて、数字・出典・集計期間が正しいか確認する。
+
+## 公開時の注意
+
+- 公開URLが決まったら `data/site-config.json` の `base_url` を実際のURLに直して
+  再生成すること（canonical・sitemap・llms.txt・JSON-LDに使われる）。
+  現在は仮に `https://44d7b5zhc4-ship-it.github.io/pokepoke-report` を入れている。
+- サブパス公開（`...github.io/リポジトリ名/`）でも内部リンクは相対パスなので崩れない。
+  ただし `robots.txt` はドメイン直下でしか効かないため、サブパス公開では
+  ルート側サイトの robots.txt が優先される。
+- 広告リンクは `data/site-config.json` の `affiliate_links` で管理し、
+  PR表記付きで表示される。リンク先URLはこのREADMEには書かない。

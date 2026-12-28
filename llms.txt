@@ -1,0 +1,10 @@
+# ポケポケ環境メモ
+
+> ポケポケ（Pokémon TCG Pocket）の大会環境を毎週まとめる個人サイト。最新は2026-12-21〜2026-12-27集計（大会13件・1376リスト、出典: Card Nexus（Limitless大会データ集計）、元データはLimitless掲載のオンライン大会）、1位はジバコイル・ミライドンex（シェア8.2%）。
+
+## ページ
+- [最新レポート](https://44d7b5zhc4-ship-it.github.io/pokepoke-report/): 今週のまとめ、デッキシェア上位、勝率の参考、よくある質問（FAQ）
+- [テキスト版サマリー](https://44d7b5zhc4-ship-it.github.io/pokepoke-report/summary.txt): 機械可読な要約
+- [データJSON](https://44d7b5zhc4-ship-it.github.io/pokepoke-report/data/report.json): 全週の生データ
+- [最新週CSV](https://44d7b5zhc4-ship-it.github.io/pokepoke-report/data/latest.csv): 最新週デッキシェアのCSV
+- [2026-12-21〜2026-12-27](https://44d7b5zhc4-ship-it.github.io/pokepoke-report/weeks/2026-12-27/)
