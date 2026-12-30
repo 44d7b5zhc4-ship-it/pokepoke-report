@@ -3,6 +3,8 @@
 コメント: GitHub Discussionsへのリンク方式（アプリ不使用）。
 週データに任意項目 reader_comments_summary（文字列、または {count, summary} / {count, items[]}）
 がある週だけ「読者の声」欄を表示する。無い週は表示しない。
+任意項目 x_trend（{sourceName, sourceUrl, period, count, summary, items[], note}）
+がある週だけ「X構築の傾向」欄を表示する。数字は出典にあるものだけ入れる。
 data/report.json から静的サイト全体を再生成する。
 使い方: python3 tools/build.py
 週次更新: data/report.json の reports 先頭に新しい週を追加してから実行する。
@@ -75,6 +77,47 @@ def reader_comments_html(r):
     else:
         return ""
     return f'<h2 id="reader-comments">読者の声</h2>\n{body}\n'
+
+def x_trend_html(r):
+    """任意項目 x_trend がある週だけ「X構築の傾向」を出す。出典・期間・件数を明記。"""
+    v = r.get("x_trend")
+    if not v or not isinstance(v, dict):
+        return ""
+    parts = []
+    meta = []
+    if v.get("period"): meta.append(f'集計期間: {esc(v["period"])}')
+    if v.get("count") is not None: meta.append(f'件数: {esc(v["count"])}')
+    if v.get("sourceName"):
+        if v.get("sourceUrl"):
+            meta.append(f'出典: <a href="{esc(v["sourceUrl"])}">{esc(v["sourceName"])}</a>')
+        else:
+            meta.append(f'出典: {esc(v["sourceName"])}')
+    if meta:
+        parts.append(f'<p class="small">{"／".join(meta)}</p>')
+    if v.get("summary"):
+        parts.append(f'<p>{esc(v["summary"])}</p>')
+    if v.get("items"):
+        parts.append("<ul>" + "".join(f"<li>{esc(x)}</li>" for x in v["items"]) + "</ul>")
+    if v.get("note"):
+        parts.append(f'<p class="small">{esc(v["note"])}</p>')
+    if not parts:
+        return ""
+    return '<h2 id="x-trend">X構築の傾向</h2>\n' + "\n".join(parts) + "\n"
+
+def x_trend_lines(r):
+    v = r.get("x_trend")
+    if not v or not isinstance(v, dict):
+        return []
+    lines = ["", "X構築の傾向:"]
+    meta = []
+    if v.get("period"): meta.append(f'集計期間: {v["period"]}')
+    if v.get("count") is not None: meta.append(f'件数: {v["count"]}')
+    if v.get("sourceName"): meta.append(f'出典: {v["sourceName"]} {v.get("sourceUrl","")}'.strip())
+    if meta: lines.append("／".join(meta))
+    if v.get("summary"): lines.append(v["summary"])
+    lines += [f'- {x}' for x in v.get("items") or []]
+    if v.get("note"): lines.append(v["note"])
+    return lines
 
 def comments_html():
     return f"""<section class="comments">
@@ -240,6 +283,7 @@ def report_body(r, reports, prefix=""):
         f'<span class="small">{esc(x["nameEn"])}</span></td>'
         f'<td class="num">{x["share"]}%</td><td class="num">{diff_str(x.get("shareDiff"))}</td>'
         f'<td class="num">{x["prevRank"]}位</td></tr>' for x in e)
+    x_toc = '<a href="#x-trend">X構築の傾向</a>' if r.get("x_trend") else ""
     highlights = "\n".join(f"<li>{esc(h)}</li>" for h in r.get("highlights") or [])
     wr = r.get("winrateRef") or {}
     wr_rows = "\n".join(
@@ -265,7 +309,7 @@ def report_body(r, reports, prefix=""):
 <ul>
 {highlights}
 </ul>
-<nav class="toc">目次: <a href="#summary">今週のまとめ</a><a href="#share">デッキシェア</a><a href="#winrate">勝率の参考</a><a href="#faq">よくある質問</a><a href="#data">データ</a><a href="#weeks">過去の週</a><a href="#comments">コメント</a></nav>
+<nav class="toc">目次: <a href="#summary">今週のまとめ</a><a href="#share">デッキシェア</a><a href="#winrate">勝率の参考</a>{x_toc}<a href="#faq">よくある質問</a><a href="#data">データ</a><a href="#weeks">過去の週</a><a href="#comments">コメント</a></nav>
 <h2 id="share">デッキシェア上位</h2>
 <p class="small">シェアは大会デッキリスト全体に占める割合。前週比は前7日間との差。</p>
 <table>
@@ -275,7 +319,7 @@ def report_body(r, reports, prefix=""):
 </tbody>
 </table>
 {wr_html}
-<h2 id="faq">よくある質問</h2>
+{x_trend_html(r)}<h2 id="faq">よくある質問</h2>
 {faq_html}
 <h2 id="data">データ</h2>
 <ul>
@@ -363,6 +407,7 @@ def main():
         lines += ["", f'勝率の参考（{wr["periodNote"]}、{wr["updated"]}更新、大会{wr["tournaments"]}件・{wr["players"]}人・{wr["matches"]}戦、出典: {wr["sourceName"]} {wr["sourceUrl"]}）']
         for d in wr["decks"]:
             lines.append(f'Tier{d["tier"]} {d["name"]} シェア{d["share"]}% 勝率{d["winRate"]}% N={d["n"]}')
+    lines += x_trend_lines(r)
     lines += ["", f'週ページ: {BASE}/weeks/{r["weekEnd"]}/', f'データ: {BASE}/data/report.json']
     write("summary.txt", "\n".join(lines) + "\n")
 
