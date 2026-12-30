@@ -4,7 +4,7 @@
 週データに任意項目 reader_comments_summary（文字列、または {count, summary} / {count, items[]}）
 がある週だけ「読者の声」欄を表示する。無い週は表示しない。
 任意項目 x_trend（{sourceName, sourceUrl, period, count, summary, items[], note}）
-がある週だけ「X構築の傾向」欄を表示する。数字は出典にあるものだけ入れる。
+がある週だけ「Xの声」欄を表示する。数字は出典にあるものだけ入れる。
 data/report.json から静的サイト全体を再生成する。
 使い方: python3 tools/build.py
 週次更新: data/report.json の reports 先頭に新しい週を追加してから実行する。
@@ -79,7 +79,7 @@ def reader_comments_html(r):
     return f'<h2 id="reader-comments">読者の声</h2>\n{body}\n'
 
 def x_trend_html(r):
-    """任意項目 x_trend がある週だけ「X構築の傾向」を出す。出典・期間・件数を明記。"""
+    """任意項目 x_trend がある週だけ「Xの声」を出す。出典・期間・件数を明記。"""
     v = r.get("x_trend")
     if not v or not isinstance(v, dict):
         return ""
@@ -102,13 +102,13 @@ def x_trend_html(r):
         parts.append(f'<p class="small">{esc(v["note"])}</p>')
     if not parts:
         return ""
-    return '<h2 id="x-trend">X構築の傾向</h2>\n' + "\n".join(parts) + "\n"
+    return '<h2 id="x-trend">Xの声</h2>\n' + "\n".join(parts) + "\n"
 
 def x_trend_lines(r):
     v = r.get("x_trend")
     if not v or not isinstance(v, dict):
         return []
-    lines = ["", "X構築の傾向:"]
+    lines = ["", "Xの声:"]
     meta = []
     if v.get("period"): meta.append(f'集計期間: {v["period"]}')
     if v.get("count") is not None: meta.append(f'件数: {v["count"]}')
@@ -283,7 +283,7 @@ def report_body(r, reports, prefix=""):
         f'<span class="small">{esc(x["nameEn"])}</span></td>'
         f'<td class="num">{x["share"]}%</td><td class="num">{diff_str(x.get("shareDiff"))}</td>'
         f'<td class="num">{x["prevRank"]}位</td></tr>' for x in e)
-    x_toc = '<a href="#x-trend">X構築の傾向</a>' if r.get("x_trend") else ""
+    x_toc = '<a href="#x-trend">Xの声</a>' if r.get("x_trend") else ""
     highlights = "\n".join(f"<li>{esc(h)}</li>" for h in r.get("highlights") or [])
     wr = r.get("winrateRef") or {}
     wr_rows = "\n".join(
