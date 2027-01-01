@@ -363,7 +363,7 @@ def main():
     desc = (f'ポケポケ環境レポート {latest["weekStart"]}〜{latest["weekEnd"]}。'
             f'1位{latest["entries"][0]["name"]}（シェア{latest["entries"][0]["share"]}%）。'
             f'大会{latest["tournaments"]}件・{latest["lists"]}リスト集計、出典{latest["sourceName"]}。')
-    write("index.html", page(f'{TITLE} {latest["weekStart"]}〜{latest["weekEnd"]}',
+    write("index.html", page(f'ポケポケ デッキシェア・環境レポート {latest["weekStart"]}〜{latest["weekEnd"]}',
                              desc, BASE + "/", report_body(latest, reports), "", latest))
     for r in reports:
         url = f'{BASE}/weeks/{r["weekEnd"]}/'
@@ -371,7 +371,7 @@ def main():
         d = (f'ポケポケ環境レポート {r["weekStart"]}〜{r["weekEnd"]}。'
              f'1位{r["entries"][0]["name"]}（{r["entries"][0]["share"]}%）。出典{r["sourceName"]}。')
         write(f'weeks/{r["weekEnd"]}/index.html',
-              page(f'ポケポケ環境レポート {r["weekStart"]}〜{r["weekEnd"]}', d, url,
+              page(f'ポケポケ デッキシェア・環境レポート {r["weekStart"]}〜{r["weekEnd"]}', d, url,
                    report_body(r, reports, "../../"), "../../", r))
         write(f'data/{r["weekEnd"]}.csv', csv_text(r))
         write(f'data/{r["weekEnd"]}.json', json.dumps(r, ensure_ascii=False, indent=2) + "\n")
@@ -411,7 +411,7 @@ def main():
     lines += ["", f'週ページ: {BASE}/weeks/{r["weekEnd"]}/', f'データ: {BASE}/data/report.json']
     write("summary.txt", "\n".join(lines) + "\n")
 
-    write("llms.txt", f"""# {TITLE}
+    write("llms.txt", f"""# ポケポケ デッキシェア・環境レポート
 
 > ポケポケ（Pokémon TCG Pocket）の大会環境を毎週まとめる個人サイト。最新は{r["weekStart"]}〜{r["weekEnd"]}集計（大会{r["tournaments"]}件・{r["lists"]}リスト、出典: {r["sourceName"]}、元データはLimitless掲載のオンライン大会）、1位は{r["entries"][0]["name"]}（シェア{r["entries"][0]["share"]}%）。
 
